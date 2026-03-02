@@ -1,0 +1,39 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a55044197f493b18f1ab25",
+      "name": "KB Chat Agent",
+      "description": "Answers user questions by searching the connected knowledge base using RAG retrieval. Maintains conversational context across messages.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_knowledge_base": true,
+      "rag_id": "69a5503800c2d274880f8d97",
+      "rag_name": "kbchatagentknowledgebase7xq5",
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "69a5503800c2d274880f8d97",
+      "rag_name": "kbchatagentknowledgebase7xq5",
+      "display_name": "KB Chat Agent Knowledge Base",
+      "description": "Knowledge base for user-uploaded documents. The KB Chat Agent searches this to answer user queries.",
+      "agent_id": "69a55044197f493b18f1ab25"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Query", "nodeCategory": "input"},
+      {"id": "kb_chat_agent", "type": "Agent", "label": "KB Chat Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Chat Response", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "kb_chat_agent"},
+      {"source": "kb_chat_agent", "target": "output_node"}
+    ]
+  }
+}

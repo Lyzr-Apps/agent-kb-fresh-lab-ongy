@@ -1,0 +1,20 @@
+{
+  "agent_name": "KB Chat Agent",
+  "agent_id": "69a55044197f493b18f1ab25",
+  "description": "Answers user questions by searching the connected knowledge base using RAG retrieval. Maintains conversational context across messages.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "answer": "string",
+    "sources": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "answer": "The agent's answer to the user's question based on the knowledge base content",
+    "sources": [
+      "sample string"
+    ]
+  }
+}
